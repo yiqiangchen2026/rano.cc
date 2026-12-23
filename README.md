@@ -14,8 +14,14 @@
 纯静态零构建项目，直接用任意静态服务器启动即可：
 
 ```bash
-python3 -m http.server 8787
+python3 -m http.server 8787 --directory public
 # 打开 http://127.0.0.1:8787
+```
+
+## 部署到 Cloudflare Workers（rano.cc）
+
+```bash
+env -u HTTPS_PROXY -u HTTP_PROXY -u https_proxy -u http_proxy npx -y wrangler deploy
 ```
 
 ## 资产署名与许可

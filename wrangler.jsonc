@@ -1,0 +1,17 @@
+{
+  "name": "rano-cc",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "rano.cc",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.rano.cc",
+      "custom_domain": true
+    }
+  ]
+}
