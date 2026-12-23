@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>rano.cc</title>
+  <meta name="description" content="rano.cc — 治愈系像素 AI 娘小草地" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 全屏像素草地画布 -->
+  <canvas id="world" aria-label="rano.cc 像素 AI 娘草地互动世界"></canvas>
+
+  <!-- 左上角：木质小招牌 + ⓘ 说明浮层 + 音效开关 -->
+  <header class="brand-bar">
+    <div class="brand-plaque">
+      <svg class="pixel-sprout" viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="5" y="7" width="2" height="4" fill="#5e9c38" />
+        <rect x="2" y="4" width="3" height="2" fill="#76b900" />
+        <rect x="3" y="3" width="2" height="1" fill="#a8f02c" />
+        <rect x="7" y="5" width="3" height="2" fill="#76b900" />
+        <rect x="7" y="4" width="2" height="1" fill="#a8f02c" />
+        <rect x="4" y="10" width="4" height="1" fill="#8c6239" />
+      </svg>
+      <span class="brand-name">rano.cc</span>
+    </div>
+
+    <div class="info-wrap">
+      <button type="button" class="icon-btn" id="infoBtn" aria-label="玩法与署名说明" aria-describedby="infoTip">ⓘ</button>
+      <div class="info-popover" id="infoTip" role="tooltip">
+        <p class="tip-title">草地小玩法</p>
+        <ul>
+          <li>每过几秒会在鼠标处掉落一张闪光英伟达显卡；左键点击草地也可主动投喂（显卡间需保持一定间隔）。</li>
+          <li>AI 娘吃下显卡会点亮头顶的 <strong>3 颗宝石槽孔</strong>，集满后触发传送特效并跳转至对应 AI 官网。</li>
+        </ul>
+        <p class="tip-credit">
+          精灵资产源自 <a href="https://github.com/yiqiangchen2026/pixel-ai-chan" target="_blank" rel="noreferrer">pixel-ai-chan</a>（CC BY-NC-SA 4.0），原始角色设计归 <a href="https://space.bilibili.com/4168597" target="_blank" rel="noreferrer">ZipZipPipe</a> 等原作者所有。
+        </p>
+      </div>
+    </div>
+
+    <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" title="静音">
+      <span class="sound-icon" aria-hidden="true">♪</span>
+    </button>
+  </header>
+
+  <!-- 右上角：悬挂在天空边缘的像素木质挂牌（X / TG 群 / GitHub） -->
+  <nav class="hanging-signs" aria-label="个人社交链接">
+    <a class="wood-sign" href="https://x.com/yiqiangchen_" target="_blank" rel="noreferrer" title="X 主页 · @yiqiangchen_">
+      <span class="ropes" aria-hidden="true"></span>
+      <span class="sign-board">
+        <svg viewBox="0 0 13 13" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="1" width="3" height="1" fill="#4a3728" />
+          <rect x="2" y="2" width="3" height="1" fill="#4a3728" />
+          <rect x="3" y="3" width="3" height="1" fill="#4a3728" />
+          <rect x="4" y="4" width="3" height="1" fill="#4a3728" />
+          <rect x="5" y="5" width="3" height="2" fill="#4a3728" />
+          <rect x="6" y="7" width="3" height="1" fill="#4a3728" />
+          <rect x="7" y="8" width="3" height="1" fill="#4a3728" />
+          <rect x="8" y="9" width="3" height="1" fill="#4a3728" />
+          <rect x="9" y="10" width="3" height="2" fill="#4a3728" />
+          <rect x="9" y="1" width="2" height="2" fill="#4a3728" />
+          <rect x="8" y="3" width="2" height="1" fill="#4a3728" />
+          <rect x="7" y="4" width="2" height="1" fill="#4a3728" />
+          <rect x="4" y="7" width="2" height="1" fill="#4a3728" />
+          <rect x="3" y="8" width="2" height="1" fill="#4a3728" />
+          <rect x="2" y="9" width="2" height="1" fill="#4a3728" />
+          <rect x="1" y="10" width="2" height="2" fill="#4a3728" />
+        </svg>
+        <span class="sign-label">X 主页</span>
+      </span>
+    </a>
+
+    <a class="wood-sign" href="https://t.me/yc_crypto_2026" target="_blank" rel="noreferrer" title="Telegram 群 · yc_crypto_2026">
+      <span class="ropes" aria-hidden="true"></span>
+      <span class="sign-board">
+        <svg viewBox="0 0 14 14" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="10" y="2" width="2" height="2" fill="#2b7cb3" />
+          <rect x="8" y="3" width="3" height="2" fill="#2b7cb3" />
+          <rect x="5" y="4" width="6" height="2" fill="#2b7cb3" />
+          <rect x="2" y="5" width="9" height="2" fill="#2b7cb3" />
+          <rect x="1" y="6" width="9" height="1" fill="#2b7cb3" />
+          <rect x="4" y="7" width="6" height="2" fill="#2b7cb3" />
+          <rect x="5" y="9" width="4" height="2" fill="#2b7cb3" />
+          <rect x="7" y="10" width="2" height="2" fill="#2b7cb3" />
+          <rect x="5" y="7" width="2" height="1" fill="#fffaf0" />
+          <rect x="7" y="5" width="2" height="1" fill="#fffaf0" />
+          <rect x="9" y="4" width="1" height="1" fill="#fffaf0" />
+        </svg>
+        <span class="sign-label">TG 群</span>
+      </span>
+    </a>
+
+    <a class="wood-sign" href="https://github.com/yiqiangchen2026" target="_blank" rel="noreferrer" title="GitHub · yiqiangchen2026">
+      <span class="ropes" aria-hidden="true"></span>
+      <span class="sign-board">
+        <svg viewBox="0 0 14 14" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="3" y="1" width="2" height="2" fill="#4a3728" />
+          <rect x="9" y="1" width="2" height="2" fill="#4a3728" />
+          <rect x="2" y="3" width="10" height="6" fill="#4a3728" />
+          <rect x="3" y="9" width="8" height="2" fill="#4a3728" />
+          <rect x="4" y="11" width="2" height="2" fill="#4a3728" />
+          <rect x="8" y="11" width="2" height="2" fill="#4a3728" />
+          <rect x="1" y="9" width="2" height="1" fill="#4a3728" />
+          <rect x="2" y="10" width="2" height="1" fill="#4a3728" />
+          <rect x="4" y="5" width="2" height="2" fill="#fff8e8" />
+          <rect x="8" y="5" width="2" height="2" fill="#fff8e8" />
+        </svg>
+        <span class="sign-label">GitHub</span>
+      </span>
+    </a>
+  </nav>
+
+  <!-- 满槽传送倒计时横幅 -->
+  <aside class="warp-banner" id="warpBanner" hidden aria-live="polite">
+    <div class="warp-inner">
+      <div class="warp-header">
+        <span class="warp-sparkle" aria-hidden="true">✦</span>
+        <span id="warpTitle">Gemini 娘 算力满格！</span>
+        <span class="warp-sparkle" aria-hidden="true">✦</span>
+      </div>
+      <div class="warp-body">
+        <span class="warp-countdown" id="warpCountdown">3</span>
+        <span class="warp-target">秒后前往 <strong id="warpDomain">gemini.google.com</strong></span>
+      </div>
+      <div class="warp-actions">
+        <button type="button" class="pixel-btn primary" id="warpGoBtn">立即前往</button>
+        <button type="button" class="pixel-btn" id="warpCancelBtn">留在草地</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 左下角极简微提示（点击投喂后自动变淡） -->
+  <div class="micro-hint" id="gpuHint">点击草地投放显卡 · 满 3 槽传送</div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

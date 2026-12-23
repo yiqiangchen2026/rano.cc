@@ -1,0 +1,470 @@
+:root {
+  --wood-bg: #f6e7c8;
+  --wood-shade: #e3c898;
+  --wood-border: #5a3e28;
+  --wood-highlight: #fff9eb;
+  --ink: #4a3728;
+  --ink-muted: #7a614b;
+  --nv-green: #76b900;
+  --nv-green-dark: #4f7f00;
+  --gold: #ffe066;
+  --font-pixel-en: "Silkscreen", "Press Start 2P", monospace;
+  --font-pixel-cn: "DotGothic16", "PingFang SC", "Hiragino Sans GB", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #a8d8ea;
+  color: var(--ink);
+  font-family: var(--font-pixel-cn);
+  user-select: none;
+}
+
+/* 主像素画布 */
+#world {
+  display: block;
+  position: fixed;
+  inset: 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+/* ==========================================================================
+   左上角品牌招牌 + ⓘ 说明 + 音效开关
+   ========================================================================== */
+.brand-bar {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-plaque {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 9px;
+  background: var(--wood-bg);
+  border: 2px solid var(--wood-border);
+  box-shadow:
+    inset 0 2px 0 var(--wood-highlight),
+    inset 0 -3px 0 var(--wood-shade),
+    0 3px 0 rgba(74, 55, 40, 0.28);
+}
+
+.brand-name {
+  font-family: var(--font-pixel-en);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wood-bg);
+  border: 2px solid var(--wood-border);
+  color: var(--ink);
+  font-family: var(--font-pixel-cn);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 var(--wood-highlight),
+    inset 0 -2px 0 var(--wood-shade),
+    0 2px 0 rgba(74, 55, 40, 0.25);
+  transition: transform 0.1s ease;
+}
+
+.icon-btn:hover {
+  background: #fff4da;
+}
+
+.icon-btn:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 var(--wood-shade);
+}
+
+.icon-btn[aria-pressed="false"] {
+  opacity: 0.65;
+}
+
+/* ⓘ 悬停/聚焦浮层 */
+.info-wrap {
+  position: relative;
+}
+
+.info-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 286px;
+  padding: 12px 14px;
+  background: #fffaf0;
+  border: 2px solid var(--wood-border);
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -3px 0 #ebd8b4,
+    0 4px 0 rgba(74, 55, 40, 0.22);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  pointer-events: none;
+}
+
+.info-wrap:hover .info-popover,
+.info-wrap:focus-within .info-popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.tip-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wood-border);
+}
+
+.info-popover ul {
+  margin: 0 0 8px;
+  padding-left: 16px;
+}
+
+.info-popover li {
+  margin-bottom: 4px;
+}
+
+.tip-credit {
+  margin: 8px 0 0;
+  padding-top: 8px;
+  border-top: 2px dashed #dec59c;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.tip-credit a {
+  color: #4f7f00;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   右上角悬挂像素木质挂牌（X / TG 群 / GitHub）
+   ========================================================================== */
+.hanging-signs {
+  position: fixed;
+  top: 0;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wood-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  transform-origin: top center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 像素挂绳 */
+.wood-sign .ropes {
+  display: block;
+  width: 36px;
+  height: 14px;
+  position: relative;
+}
+
+.wood-sign .ropes::before,
+.wood-sign .ropes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #6e4f35 0 2px,
+    #9e7752 2px 4px
+  );
+}
+
+.wood-sign .ropes::before {
+  left: 4px;
+}
+
+.wood-sign .ropes::after {
+  right: 4px;
+}
+
+/* 错落长度，更有真实悬挂感 */
+.wood-sign:nth-child(2) .ropes,
+.wood-sign:nth-child(2) .ropes::before,
+.wood-sign:nth-child(2) .ropes::after {
+  height: 20px;
+}
+
+.wood-sign:nth-child(3) .ropes,
+.wood-sign:nth-child(3) .ropes::before,
+.wood-sign:nth-child(3) .ropes::after {
+  height: 12px;
+}
+
+.sign-board {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--wood-bg);
+  border: 2px solid var(--wood-border);
+  box-shadow:
+    inset 0 2px 0 var(--wood-highlight),
+    inset 0 -3px 0 var(--wood-shade),
+    0 3px 0 rgba(74, 55, 40, 0.26);
+  position: relative;
+}
+
+/* 木牌上两颗小钉子 */
+.sign-board::before,
+.sign-board::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  width: 2px;
+  height: 2px;
+  background: var(--wood-border);
+}
+
+.sign-board::before {
+  left: 3px;
+}
+
+.sign-board::after {
+  right: 3px;
+}
+
+.sign-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wood-sign:hover,
+.wood-sign:focus-visible {
+  outline: none;
+  transform: rotate(-2.5deg) translateY(2px);
+}
+
+.wood-sign:hover .sign-board,
+.wood-sign:focus-visible .sign-board {
+  background: #fff6e0;
+  border-color: var(--nv-green-dark);
+}
+
+/* ==========================================================================
+   满槽特效与传送倒计时横幅
+   ========================================================================== */
+.warp-banner {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.warp-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.warp-inner {
+  min-width: 280px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 18px;
+  background: #fffaf0;
+  border: 3px solid var(--wood-border);
+  box-shadow:
+    inset 0 2px 0 #ffffff,
+    inset 0 -4px 0 #ead5ae,
+    0 6px 0 rgba(74, 55, 40, 0.28);
+  text-align: center;
+}
+
+.warp-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.warp-sparkle {
+  color: var(--warp-accent, var(--nv-green));
+}
+
+.warp-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.warp-countdown {
+  font-family: var(--font-pixel-en);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--warp-accent, var(--nv-green));
+  line-height: 1;
+}
+
+.warp-target strong {
+  color: var(--ink);
+}
+
+.warp-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pixel-btn {
+  padding: 6px 14px;
+  background: var(--wood-bg);
+  border: 2px solid var(--wood-border);
+  color: var(--ink);
+  font-family: var(--font-pixel-cn);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow:
+    inset 0 2px 0 var(--wood-highlight),
+    inset 0 -2px 0 var(--wood-shade),
+    0 2px 0 rgba(74, 55, 40, 0.22);
+}
+
+.pixel-btn:hover {
+  background: #fff4da;
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+}
+
+.pixel-btn.primary {
+  background: var(--nv-green);
+  border-color: #2f4d00;
+  color: #ffffff;
+  box-shadow:
+    inset 0 2px 0 #a8f02c,
+    inset 0 -2px 0 var(--nv-green-dark),
+    0 2px 0 rgba(47, 77, 0, 0.3);
+}
+
+.pixel-btn.primary:hover {
+  background: #84cc00;
+}
+
+/* ==========================================================================
+   左下角极简微提示
+   ========================================================================== */
+.micro-hint {
+  position: fixed;
+  left: 16px;
+  bottom: 14px;
+  z-index: 15;
+  padding: 4px 10px;
+  background: rgba(255, 250, 240, 0.78);
+  border: 2px solid rgba(90, 62, 40, 0.45);
+  font-size: 11px;
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.micro-hint.fade-soft {
+  opacity: 0.42;
+}
+
+/* ==========================================================================
+   响应式适配 & 减少动态偏好
+   ========================================================================== */
+@media (max-width: 600px) {
+  .brand-bar {
+    top: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+
+  .brand-plaque {
+    padding: 5px 9px 5px 7px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .hanging-signs {
+    right: 10px;
+    gap: 6px;
+  }
+
+  .sign-board {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+
+  .sign-label {
+    font-size: 11px;
+  }
+
+  .info-popover {
+    width: min(280px, calc(100vw - 24px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wood-sign,
+  .info-popover,
+  .warp-banner {
+    transition: none;
+  }
+}
